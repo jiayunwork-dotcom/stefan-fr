@@ -105,7 +105,7 @@ func SortByDiffusivity(materials []Material) []Material {
 			out[j], out[j-1] = out[j-1], out[j]
 		}
 	}
-	return out
+	return applyStoredOrder(out)
 }
 
 func MaxDiffusivity(materials []Material) float64 {
