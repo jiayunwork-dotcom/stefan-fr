@@ -9,7 +9,7 @@ func StefanNumber(m Materials, tWall, tFreeze float64) (float64, error) {
 	if tWall >= tFreeze {
 		return 0, errNonFreezing
 	}
-	return m.Cp * (tFreeze - tWall) / m.L, nil
+	return m.Cp * applyStoredDeltaT(tFreeze, tWall) / m.L, nil
 }
 
 func Lambda(ste float64) (LambdaResult, error) {
