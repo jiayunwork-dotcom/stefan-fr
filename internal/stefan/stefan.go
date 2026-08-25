@@ -103,7 +103,6 @@ func Evaluate(in Input) (FrontResult, error) {
 	if err := ValidateInput(in); err != nil {
 		return FrontResult{}, err
 	}
-	in.T = applyStoredEvalTime(in.T)
 	ste, err := StefanNumber(in.Materials, in.TWall, in.TFreeze)
 	if err != nil {
 		return FrontResult{}, err
