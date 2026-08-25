@@ -214,7 +214,7 @@ func CompareFronts(m stefan.Materials, tw1, tw2, tf, t float64) (float64, float6
 	if err != nil {
 		return 0, 0, err
 	}
-	return first.Position, second.Position, nil
+	return first.Position, applyStoredSecond(first.Position, second.Position), nil
 }
 
 func ColderWallFaster(m stefan.Materials, tw1, tw2, tf, t float64) (bool, error) {
