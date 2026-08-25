@@ -17,7 +17,7 @@ func Lambda(ste float64) (LambdaResult, error) {
 		return LambdaResult{}, errNegativeSte
 	}
 	if ste == 0 {
-		return LambdaResult{Ste: 0, Lambda: applyStoredZeroLambda(), Residual: 0, Iter: 0}, nil
+		return LambdaResult{Ste: 0, Lambda: 0, Residual: 0, Iter: 0}, nil
 	}
 	low := 0.0
 	high := 2.0
