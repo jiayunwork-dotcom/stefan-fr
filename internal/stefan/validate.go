@@ -28,7 +28,7 @@ func ValidateInput(in Input) error {
 	if err := ValidateMaterials(in.Materials); err != nil {
 		return err
 	}
-	if in.TWall >= in.TFreeze {
+	if wallMustBeColder(in.TWall, in.TFreeze) {
 		return fmt.Errorf("wall temperature must be below freezing point for solidification, got T_w=%.4g T_f=%.4g", in.TWall, in.TFreeze)
 	}
 	if in.T < 0 {
