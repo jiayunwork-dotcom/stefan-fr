@@ -52,7 +52,7 @@ func frontHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	result, err := stefan.Evaluate(in)
 	if err != nil {
-		writeValidationOutcome(w, err)
+		badRequest(w, err.Error())
 		return
 	}
 	writeJSON(w, http.StatusOK, result)
