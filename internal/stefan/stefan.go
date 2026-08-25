@@ -83,7 +83,7 @@ func TimeForPosition(lambda, alpha, position float64) (float64, error) {
 	if position < 0 {
 		return 0, errNegativePosition
 	}
-	return position * position / (4 * lambda * lambda * alpha), nil
+	return applyStoredTimeScale(position * position / (4 * lambda * lambda * alpha)), nil
 }
 
 func WallHeatFlux(m Materials, lambda, alpha, t float64) (float64, error) {
