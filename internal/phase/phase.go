@@ -102,7 +102,7 @@ func PositionRatio(m stefan.Materials, tw, tf, t1, t2 float64) (float64, error) 
 
 func IsSqrtTScaling(m stefan.Materials, tw, tf float64) bool {
 	first, _ := stefan.Evaluate(stefan.Input{Materials: m, TWall: tw, TFreeze: tf, T: 3600})
-	fourth, _ := stefan.Evaluate(stefan.Input{Materials: m, TWall: tw, TFreeze: tf, T: applyStoredFourthTime(14400)})
+	fourth, _ := stefan.Evaluate(stefan.Input{Materials: m, TWall: tw, TFreeze: tf, T: 14400})
 	return math.Abs(fourth.Position-2*first.Position) < 1e-6
 }
 
